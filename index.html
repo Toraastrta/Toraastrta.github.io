@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toranosuke Tanigaki — Software Engineer</title>
-<meta name="description" content="Toranosuke Tanigaki, software engineer in Python and TypeScript. Open to remote and contract work.">
+<meta name="description" content="Toranosuke Tanigaki, backend software engineer in Python and TypeScript. Open to full-time or contract remote work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -94,6 +94,11 @@
   .label { font-weight: 600; }
   .small { color: var(--muted); font-size: .92rem; }
   .job { margin-bottom: 18px; }
+  .job ul { margin: 0; padding-left: 1.1em; }
+  .job li { margin-bottom: 6px; }
+  .skills th { text-align: left; font-weight: 600; padding: 3px 16px 3px 0; vertical-align: top; white-space: nowrap; }
+  .skills td { padding: 3px 0; }
+  .nw { white-space: nowrap; }
   .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
   .job-head b { font-size: 1rem; }
   .date { color: var(--muted); font-size: .88rem; }
@@ -107,8 +112,8 @@
 
 <header>
   <h1>Toranosuke Tanigaki</h1>
-  <p class="role">Software Engineer · Python / TypeScript</p>
-  <p class="lead">Open to remote and contract work.</p>
+  <p class="role">Software Engineer · Backend (Python / TypeScript)</p>
+  <p class="lead">Open to full-time or contract remote work.</p>
   <div class="meta">
     <span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Japan (JST) · remote, async, in English</span>
     <a class="email" href="mailto:astrta58@gmail.com" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>astrta58@gmail.com</a>
@@ -119,54 +124,90 @@
 </header>
 
 <section>
-  <h2>Products I build and run</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>SPHIOR CODE <span class="links"><a href="https://github.com/Toraastrta/sphior-code">GitHub</a> · <a href="https://marketplace.visualstudio.com/items?itemName=sphior.sphior-code">VS Code</a> · <a href="https://plugins.jetbrains.com/plugin/33696-sphior-code">JetBrains</a></span></h3>
-      <p>Gives developers the same security findings in every tool they use, without their code leaving the machine. Open source (MIT).</p>
-      <ul>
-        <li>No AI in detection, so results are reproducible and defensible in an audit.</li>
-        <li>36 secret rules, 85 pattern rules mapped to CWE and OWASP, and 69 taint rules across 13 languages parsed with real grammars (tree-sitter, Babel).</li>
-        <li>One engine powers the CLI (npm, Homebrew, SARIF), a GitHub Action, VS Code, Open VSX, JetBrains, and an MCP server that lets AI coding agents fix what it finds.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>SPHIOR Security Diagnosis <span class="links"><a href="https://sphior.com/">sphior.com</a></span></h3>
-      <p>Automated external testing of web applications, including pages behind the login, safe to run against live production sites.</p>
-      <ul>
-        <li>Never asks for a password: a Chrome extension hands over the login session, encrypted in the browser (AES-GCM with key wrapping) and valid for one scan.</li>
-        <li>Excluded 280 of 7,509 test templates that could change the target and rate-limited every scan; new templates are proven against a local decoy site before they run (1,240 of 1,245 passed, zero false positives).</li>
-        <li>Lets customers prove to an auditor that their evidence was never altered: records are sealed with SHA-256 hash chains and Merkle roots, anchored with OpenTimestamps, and checkable with an open-source verifier.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Sphior Ledger for Jira <span class="links"><a href="https://marketplace.atlassian.com/apps/4197217154/sphior-ledger-for-jira">Atlassian Marketplace</a></span></h3>
-      <p>Gives Jira admins the change history and audit evidence Jira does not keep for its own configuration. Passed Atlassian's Marketplace security review; 800+ tests.</p>
-    </div>
+  <h2>Experience</h2>
+  <div class="job">
+    <div class="job-head"><b>Software Engineer — independent development</b><span class="date">Jul 2025 – Present</span></div>
+    <div class="org">Own products · solo · TypeScript, Python, Next.js, FastAPI, PostgreSQL, Google Cloud</div>
+    <ul>
+      <li>Build and run my own security and compliance products: architecture, API, infrastructure and billing.</li>
+      <li>Shipped an <span class="nw">open-source</span> code security scanner (CLI, GitHub Action, VS Code and JetBrains extensions) and a Jira audit log app that passed Atlassian's Marketplace security review.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-head"><b>Backend Engineer (LLM integration)</b><span class="date">Jan 2025 – Jun 2025</span></div>
+    <div class="org">Booking &amp; <span class="nw">customer-service</span> system · contract, client under NDA · Python, Django, PostgreSQL, AWS, OpenAI API</div>
+    <ul>
+      <li>Joined an existing Django booking and <span class="nw">customer-service</span> system to integrate an LLM that answers routine customer inquiries automatically and hands off to staff when needed.</li>
+      <li>The LLM never books directly: availability checks and booking creation run in application code, inside one transaction that locks the slot row (SELECT ... FOR UPDATE), so concurrent requests cannot exceed the slot's configured capacity.</li>
+      <li>Built an evaluation harness from anonymized real inquiries with expected results, and ran it on every prompt or model change to compare accuracy and rule violations before release.</li>
+      <li>Controlled LLM cost by routing each request to a cheaper or stronger model by difficulty, retrieving only the relevant FAQ and policy passages, and summarizing older conversation turns.</li>
+      <li>Added timeouts, backoff retries and model fallback so the system keeps running; failed, <span class="nw">low-confidence</span> or <span class="nw">upset-customer</span> cases go to staff with an alert. Tracked tokens, cost, latency and handoff rate per conversation.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-head"><b>Backend Engineer</b><span class="date">Feb 2024 – Dec 2024</span></div>
+    <div class="org">Internal business platform and ERP · contract, client under NDA · Python, FastAPI, PostgreSQL, TypeScript, React</div>
+    <ul>
+      <li>With a team, each owning different features, built ERP modules for all six areas (accounting, inventory, HR, attendance, CRM, supply chain) on shared master data for employees, org units, items and partners. Also did some frontend work.</li>
+      <li>Built the ERP into the company's chat tool: commands and bots for everyday operations, approvals as messages with buttons, and notifications.</li>
+      <li>Implemented <span class="nw">role-based</span> feature permissions and <span class="nw">org-hierarchy</span> visibility so managers see only their own teams. <span class="nw">Row-level</span> filtering sits in the shared query layer, so every query applies the user's organization scope.</li>
+      <li>Integrated LLMs without letting them decide access: a question in chat becomes a tool call, the backend runs it with the user's permissions, and only the result reaches the model. A provider layer let the client switch between OpenAI, Gemini, Claude and local LLMs, and use a local LLM for confidential data.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-head"><b>Backend Engineer</b><span class="date">Jan 2023 – Jan 2024</span></div>
+    <div class="org">Crypto payments service · contract, client under NDA · Python, FastAPI, PostgreSQL, TypeScript, React, Google Cloud</div>
+    <ul>
+      <li>Built payment state tracking for a service where customers pay in crypto and merchants receive fiat, converted through a stablecoin. <span class="nw">On-chain</span> transfers cannot be undone once confirmed, so each payment's current stage is persisted, and a background worker resumes a stuck payment from that stage.</li>
+      <li>Made retries safe against paying twice: each payment request carries an idempotency key enforced by a database unique constraint, so a retried request never creates a second payment.</li>
+    </ul>
   </div>
 </section>
 
 <section>
-  <h2>Experience</h2>
-  <div class="job">
-    <div class="job-head"><b>Founder / Engineer — SPHIOR</b><span class="date">Jul 2025 – Present</span></div>
-    <div class="org">B2B security &amp; compliance SaaS · solo</div>
-    <p>Took the products above from an empty repository to live listings on seven marketplaces on my own, and run them in production: architecture, API, infrastructure and billing.</p>
-  </div>
-  <div class="job">
-    <div class="job-head"><b>Backend Engineer — booking &amp; customer-service SaaS</b><span class="date">Jan 2025 – Jun 2025</span></div>
-    <div class="org">Contract · Python, Django, PostgreSQL, AWS</div>
-    <p>Let a booking platform answer customer messages around the clock without an operator, while keeping bookings correct by never letting the LLM decide stock or scheduling, and lowered LLM cost without hurting reply quality.</p>
-  </div>
-  <div class="job">
-    <div class="job-head"><b>Backend Engineer — internal OS + ERP</b><span class="date">Feb 2024 – Dec 2024</span></div>
-    <div class="org">Contract · Python, FastAPI, PostgreSQL, TypeScript, React</div>
-    <p>Brought accounting, inventory, HR, attendance, CRM and supply chain onto one shared data model without migrating the existing database, so stock and books cannot drift apart after a failure.</p>
-  </div>
-  <div class="job">
-    <div class="job-head"><b>Backend Engineer — crypto payments fintech</b><span class="date">Jan 2023 – Jan 2024</span></div>
-    <div class="org">Contract · Python, FastAPI, PostgreSQL, TypeScript, Google Cloud</div>
-    <p>Let users hold crypto and fiat in one balance with no rounding errors, and made conversions resume where they stopped after a failure instead of starting over.</p>
+  <h2>Merged pull requests (2026)</h2>
+  <table class="skills">
+    <tr><th>Supabase</th><td><a href="https://github.com/supabase/storage/pull/1722">#1722</a></td></tr>
+    <tr><th>React Router</th><td><a href="https://github.com/remix-run/react-router/pull/15776">#15776</a>, <a href="https://github.com/remix-run/react-router/pull/15779">#15779</a></td></tr>
+    <tr><th>Orca (Stably)</th><td><a href="https://github.com/stablyai/orca/pull/44941">#44941</a>, <a href="https://github.com/stablyai/orca/pull/45192">#45192</a></td></tr>
+    <tr><th>WooCommerce</th><td><a href="https://github.com/woocommerce/woocommerce/pull/70900">#70900</a>, <a href="https://github.com/woocommerce/woocommerce/pull/71118">#71118</a></td></tr>
+    <tr><th>PostHog</th><td><a href="https://github.com/PostHog/posthog-python/pull/1265">#1265</a></td></tr>
+    <tr><th>e2e</th><td><a href="https://github.com/e2e-inc/e2e/pull/1837">#1837</a>, <a href="https://github.com/e2e-inc/e2e/pull/1917">#1917</a>, <a href="https://github.com/e2e-inc/e2e/pull/2005">#2005</a></td></tr>
+    <tr><th>Hugging Face</th><td><a href="https://github.com/huggingface/huggingface_hub/pull/5400">#5400</a></td></tr>
+    <tr><th>Zed</th><td><a href="https://github.com/zed-industries/zed/pull/66974">#66974</a></td></tr>
+    <tr><th>Tauri</th><td><a href="https://github.com/tauri-apps/plugins-workspace/pull/3793">#3793</a></td></tr>
+    <tr><th>Meta Box</th><td><a href="https://github.com/wpmetabox/meta-box/pull/1746">#1746</a></td></tr>
+    <tr><th>LifterLMS</th><td><a href="https://github.com/gocodebox/lifterlms/pull/3510">#3510</a></td></tr>
+    <tr><th>SerpApi</th><td><a href="https://github.com/serpapi/serpapi-mcp/pull/83">#83</a></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <table class="skills">
+    <tr><th>Programming</th><td>Python, TypeScript, JavaScript, SQL</td></tr>
+    <tr><th>Backend &amp; frontend</th><td>FastAPI, Django, PostgreSQL, React, Next.js</td></tr>
+    <tr><th>Cloud, testing &amp; CI</th><td>Google Cloud, AWS, Docker, GitHub Actions, pytest, Jest, Playwright</td></tr>
+    <tr><th>AI</th><td>OpenAI, Anthropic and Gemini APIs, local LLMs, Claude Code</td></tr>
+    <tr><th>Languages</th><td>Japanese (native), English (professional working proficiency)</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Products I build and run</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>SPHIOR CODE <span class="links"><a href="https://github.com/Toraastrta/sphior-code">GitHub</a> · <a href="https://marketplace.visualstudio.com/items?itemName=sphior.sphior-code">VS Code</a> · <a href="https://plugins.jetbrains.com/plugin/33696-sphior-code">JetBrains</a></span></h3>
+      <p>An open-source (MIT) security scanner for source code. It finds leaked secrets and vulnerabilities from the CLI, a GitHub Action, VS Code, JetBrains, or an MCP server for AI coding agents, without sending the code anywhere.</p>
+    </div>
+    <div class="card">
+      <h3>SPHIOR Security Diagnosis <span class="links"><a href="https://sphior.com/">sphior.com</a></span></h3>
+      <p>A security diagnosis service that tests web applications from the outside with more than 8,000 test templates, including pages behind the login, and maps the findings to SOC 2, ISO 27001 and OWASP.</p>
+    </div>
+    <div class="card">
+      <h3>Sphior Ledger for Jira <span class="links"><a href="https://marketplace.atlassian.com/apps/4197217154/sphior-ledger-for-jira">Atlassian Marketplace</a></span></h3>
+      <p>A Jira app that records the change history and audit evidence Jira does not keep for its own configuration. Passed Atlassian's Marketplace security review.</p>
+    </div>
   </div>
 </section>
 
