@@ -126,40 +126,40 @@
 <section>
   <h2>Experience</h2>
   <div class="job">
-    <div class="job-head"><b>Software Engineer — independent development</b><span class="date">Jul 2025 – Present</span></div>
+    <div class="job-head"><b>Software Engineer, Self-employed</b><span class="date">Jul 2025 – Present</span></div>
     <div class="org">Own products · solo · TypeScript, Python, Next.js, FastAPI, PostgreSQL, Google Cloud</div>
     <ul>
       <li>Build and run my own security and compliance products: architecture, API, infrastructure and billing.</li>
-      <li>Shipped an <span class="nw">open-source</span> code security scanner (CLI, GitHub Action, VS Code and JetBrains extensions) and a Jira audit log app that passed Atlassian's Marketplace security review.</li>
+      <li>Shipped an <span class="nw">open-source</span> code security scanner (CLI, GitHub Action, VS Code and JetBrains extensions) and an <span class="nw">audit-log</span> app for Jira that passed Atlassian's Marketplace security review.</li>
     </ul>
   </div>
   <div class="job">
     <div class="job-head"><b>Backend Engineer (LLM integration)</b><span class="date">Jan 2025 – Jun 2025</span></div>
     <div class="org">Booking &amp; <span class="nw">customer-service</span> system · contract, client under NDA · Python, Django, PostgreSQL, AWS, OpenAI API</div>
     <ul>
-      <li>Joined an existing Django booking and <span class="nw">customer-service</span> system to integrate an LLM that answers routine customer inquiries automatically and hands off to staff when needed.</li>
-      <li>The LLM never books directly: availability checks and booking creation run in application code, inside one transaction that locks the slot row (SELECT ... FOR UPDATE), so concurrent requests cannot exceed the slot's configured capacity.</li>
+      <li>Joined an existing Django booking and <span class="nw">customer-service</span> system to integrate an LLM that answered routine customer inquiries automatically and handed off to staff when needed.</li>
+      <li>Kept booking decisions out of the LLM: availability checks and booking creation ran in application code, inside one transaction that locked the slot row (SELECT ... FOR UPDATE), so concurrent requests could not exceed the slot's configured capacity.</li>
       <li>Built an evaluation harness from anonymized real inquiries with expected results, and ran it on every prompt or model change to compare accuracy and rule violations before release.</li>
       <li>Controlled LLM cost by routing each request to a cheaper or stronger model by difficulty, retrieving only the relevant FAQ and policy passages, and summarizing older conversation turns.</li>
-      <li>Added timeouts, backoff retries and model fallback so the system keeps running; failed, <span class="nw">low-confidence</span> or <span class="nw">upset-customer</span> cases go to staff with an alert. Tracked tokens, cost, latency and handoff rate per conversation.</li>
+      <li>Added timeouts, backoff retries and model fallback so the system kept running, and routed failed, <span class="nw">low-confidence</span> or frustrated-customer conversations to staff with an alert. Tracked tokens, cost, latency and handoff rate per conversation.</li>
     </ul>
   </div>
   <div class="job">
     <div class="job-head"><b>Backend Engineer</b><span class="date">Feb 2024 – Dec 2024</span></div>
     <div class="org">Internal business platform and ERP · contract, client under NDA · Python, FastAPI, PostgreSQL, TypeScript, React</div>
     <ul>
-      <li>With a team, each owning different features, built ERP modules for all six areas (accounting, inventory, HR, attendance, CRM, supply chain) on shared master data for employees, org units, items and partners. Also did some frontend work.</li>
-      <li>Built the ERP into the company's chat tool: commands and bots for everyday operations, approvals as messages with buttons, and notifications.</li>
-      <li>Implemented <span class="nw">role-based</span> feature permissions and <span class="nw">org-hierarchy</span> visibility so managers see only their own teams. <span class="nw">Row-level</span> filtering sits in the shared query layer, so every query applies the user's organization scope.</li>
-      <li>Integrated LLMs without letting them decide access: a question in chat becomes a tool call, the backend runs it with the user's permissions, and only the result reaches the model. A provider layer let the client switch between OpenAI, Gemini, Claude and local LLMs, and use a local LLM for confidential data.</li>
+      <li>Built ERP modules for all six areas (accounting, inventory, HR, attendance, CRM, supply chain) as part of a team where each engineer owned separate features, on shared master data for employees, org units, items and partners. Also did some frontend work.</li>
+      <li>Integrated the ERP with the company's chat tool: commands and bots for everyday operations, approvals as messages with buttons, and notifications.</li>
+      <li>Implemented <span class="nw">role-based</span> feature permissions and <span class="nw">org-hierarchy</span> visibility so managers saw only their own teams. Placed <span class="nw">row-level</span> filtering in the shared query layer, so every query applied the user's organization scope.</li>
+      <li>Integrated LLMs without letting them decide access: a question in chat became a tool call, the backend ran it with the user's permissions, and only the result reached the model. A provider layer let the client company switch between OpenAI, Gemini, Claude and local LLMs, and use a local LLM for confidential data.</li>
     </ul>
   </div>
   <div class="job">
     <div class="job-head"><b>Backend Engineer</b><span class="date">Jan 2023 – Jan 2024</span></div>
     <div class="org">Crypto payments service · contract, client under NDA · Python, FastAPI, PostgreSQL, TypeScript, React, Google Cloud</div>
     <ul>
-      <li>Built payment state tracking for a service where customers pay in crypto and merchants receive fiat, converted through a stablecoin. <span class="nw">On-chain</span> transfers cannot be undone once confirmed, so each payment's current stage is persisted, and a background worker resumes a stuck payment from that stage.</li>
-      <li>Made retries safe against paying twice: each payment request carries an idempotency key enforced by a database unique constraint, so a retried request never creates a second payment.</li>
+      <li>Built payment state tracking for a service where customers pay in crypto and merchants receive fiat, converted through a stablecoin. <span class="nw">On-chain</span> transfers cannot be undone once confirmed, so I persisted each payment's current stage and had a background worker resume a stuck payment from that stage.</li>
+      <li>Prevented duplicate payments on retries: each payment request carried an idempotency key enforced by a database unique constraint, so a retried request never created a second payment.</li>
     </ul>
   </div>
 </section>
@@ -167,7 +167,7 @@
 <section>
   <h2>Merged pull requests (2026)</h2>
   <table class="skills">
-    <tr><th>e2e</th><td><a href="https://github.com/e2e-inc/e2e/pull/1837">#1837</a>, <a href="https://github.com/e2e-inc/e2e/pull/1917">#1917</a>, <a href="https://github.com/e2e-inc/e2e/pull/2005">#2005</a>, <a href="https://github.com/e2e-inc/e2e/pull/2444">#2444</a>, <a href="https://github.com/e2e-inc/e2e/pull/2549">#2549</a>, <a href="https://github.com/e2e-inc/e2e/pull/2624">#2624</a>, <a href="https://github.com/e2e-inc/e2e/pull/2634">#2634</a></td></tr>
+    <tr><th>e2e</th><td><a href="https://github.com/e2e-inc/e2e/pull/1837">#1837</a>, <a href="https://github.com/e2e-inc/e2e/pull/1917">#1917</a>, <a href="https://github.com/e2e-inc/e2e/pull/2005">#2005</a>, <a href="https://github.com/e2e-inc/e2e/pull/2444">#2444</a>, <a href="https://github.com/e2e-inc/e2e/pull/2549">#2549</a>, <a href="https://github.com/e2e-inc/e2e/pull/2624">#2624</a>, <a href="https://github.com/e2e-inc/e2e/pull/2634">#2634</a>, <a href="https://github.com/e2e-inc/e2e/pull/3268">#3268</a>, <a href="https://github.com/e2e-inc/e2e/pull/3280">#3280</a></td></tr>
     <tr><th>WooCommerce</th><td><a href="https://github.com/woocommerce/woocommerce/pull/70900">#70900</a>, <a href="https://github.com/woocommerce/woocommerce/pull/71118">#71118</a></td></tr>
     <tr><th>Supabase</th><td><a href="https://github.com/supabase/storage/pull/1722">#1722</a></td></tr>
     <tr><th>React Router</th><td><a href="https://github.com/remix-run/react-router/pull/15776">#15776</a>, <a href="https://github.com/remix-run/react-router/pull/15779">#15779</a></td></tr>
@@ -186,7 +186,7 @@
 <section>
   <h2>Skills</h2>
   <table class="skills">
-    <tr><th>Programming</th><td>Python, TypeScript, JavaScript, SQL</td></tr>
+    <tr><th>Programming</th><td>Python, TypeScript, JavaScript, SQL, PHP (WordPress / WooCommerce, through open source since 2026)</td></tr>
     <tr><th>Backend &amp; frontend</th><td>FastAPI, Django, PostgreSQL, React, Next.js</td></tr>
     <tr><th>Cloud, testing &amp; CI</th><td>Google Cloud, AWS, Docker, GitHub Actions, pytest, Jest, Playwright</td></tr>
     <tr><th>AI</th><td>OpenAI, Anthropic and Gemini APIs, local LLMs, Claude Code</td></tr>
